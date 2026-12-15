@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Para Minha Duda",
+  "short_name": "Minha Duda",
+  "description": "Um cantinho feito com amor para a Duda.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff9f6",
+  "theme_color": "#c95d83",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
