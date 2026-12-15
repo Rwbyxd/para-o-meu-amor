@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Para Minha Duda",
-  "short_name": "Minha Duda",
+  "name": "iDuda",
+  "short_name": "iDuda",
   "description": "Um cantinho feito com amor para a Duda.",
   "start_url": "./",
   "scope": "./",
