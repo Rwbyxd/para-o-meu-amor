@@ -193,7 +193,8 @@ button{ min-height:44px; }
 .radio-hint,@media(max-width:520px){.radio-now{gap:10px;padding:12px}.radio-cover{width:58px;height:58px;flex-basis:58px}.radio-now-copy strong{font-size:.92rem}}
 
 /* Menu lateral retrátil */
-.menu-toggle{position:fixed!important;z-index:99999!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:14px!important;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#7b3d59,#bd6687);color:#fff;font-size:1.45rem;box-shadow:0 6px 22px #793b5838;display:grid;place-items:center;transform:none!important;}
+.app{position:relative}
+.menu-toggle{position:absolute!important;z-index:1002!important;top:12px!important;left:14px!important;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#7b3d59,#bd6687);color:#fff;font-size:1.45rem;box-shadow:0 6px 22px #793b5838;display:grid;place-items:center;transform:none!important;}
 .side-menu{position:fixed;z-index:1004;inset:0 auto 0 0;width:min( min(340px,86vw),340px);padding:22px 16px;background:#fffafc;box-shadow:18px 0 55px #54283b30;transform:translateX(-110%);transition:transform .28s ease;overflow-y:auto;border-radius:0 24px 24px 0}
 .side-menu.open{transform:translateX(0)}
 .menu-backdrop{position:fixed;z-index:1003;inset:0;background:#27131db0;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
@@ -202,8 +203,46 @@ button{ min-height:44px; }
 .menu-close{width:38px;height:38px;border-radius:50%;background:#f8e5ed;color:#793b58;font-size:1.7rem;line-height:1}
 .side-menu .tabs{display:grid;grid-template-columns:1fr;gap:10px;margin:0;width:100%}
 .side-menu .tab{width:100%;padding:14px 16px;text-align:left;border-radius:14px;font-size:.96rem}
-@media(max-width:600px){.menu-toggle{top:12px;left:12px;width:44px;height:44px}.side-menu{padding:18px 14px}.hero{padding-top:68px}}
+@media(max-width:600px){.menu-toggle{top:12px!important;left:12px!important;width:44px;height:44px}.side-menu{padding:18px 14px}.hero{padding-top:68px}}
 @media(min-width:601px){.hero{padding-top:70px}}
+
+/* Galeria: fotos recortadas no mesmo formato do coração, sem moldura desalinhada */
+#recordacoes .memory{min-width:0}
+#recordacoes .heart-frame{
+  width:min(100%,180px);
+  height:auto;
+  aspect-ratio:1/1;
+  margin:0 auto;
+  transform:none;
+  position:relative;
+  filter:drop-shadow(0 7px 10px #b9587b26);
+}
+#recordacoes .heart-frame:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#edb0c4;
+  clip-path:polygon(50% 96%,8% 62%,2% 50%,0 36%,4% 23%,13% 13%,25% 8%,38% 11%,50% 27%,62% 11%,75% 8%,87% 13%,96% 23%,100% 36%,98% 50%,92% 62%);
+}
+#recordacoes .heart-frame img{
+  position:absolute;
+  inset:5px;
+  width:calc(100% - 10px);
+  height:calc(100% - 10px);
+  left:5px;
+  top:5px;
+  object-fit:cover;
+  object-position:center;
+  clip-path:polygon(50% 96%,8% 62%,2% 50%,0 36%,4% 23%,13% 13%,25% 8%,38% 11%,50% 27%,62% 11%,75% 8%,87% 13%,96% 23%,100% 36%,98% 50%,92% 62%);
+  border:0;
+}
+@media(max-width:600px){
+  #recordacoes .gallery{gap:18px 8px}
+  #recordacoes .heart-frame{width:min(100%,168px);height:auto;aspect-ratio:1/1;transform:none;margin:0 auto}
+  #recordacoes .heart-frame img{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);left:5px;top:5px}
+  #recordacoes .memory small{margin-top:0;font-size:.88rem;line-height:1.25}
+}
+
 </style></head>
 <body>
 <div id="gate" class="gate"><div class="gate-card"><div class="eyebrow">uma perguntinha importante</div><h1>Você é a esposa Duda? ♡</h1><p>Esse cantinho foi feito com muito carinho e tem uma surpresa esperando por você.</p><div class="gate-actions"><button class="btn" id="gateYes">Sim, sou eu! 💗</button><button class="btn light" id="gateNo">Não</button></div></div></div>
