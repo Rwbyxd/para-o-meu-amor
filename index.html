@@ -95,6 +95,87 @@ button{ min-height:44px; }
 }
 @media(hover:none){.btn:hover{transform:none}.answer:hover{background:#fff3f7}}
 
+
+/* Refinos mobile: galeria alinhada e pedido sem elementos sobrepostos */
+@media(max-width:600px){
+  #recordacoes .gallery{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    justify-items:center;
+    align-items:start;
+    gap:18px 8px;
+    width:100%;
+    max-width:390px;
+  }
+  #recordacoes .memory{
+    width:100%;
+    min-width:0;
+    flex:none;
+    gap:3px;
+  }
+  #recordacoes .heart-frame{
+    width:190px;
+    height:148px;
+    margin:0 auto;
+    transform:scale(.76);
+    transform-origin:top center;
+    filter:drop-shadow(0 6px 9px #b9587b24);
+  }
+  #recordacoes .memory small{
+    display:block;
+    margin-top:-28px;
+    font-size:.88rem;
+    line-height:1.25;
+  }
+  .yes-screen{
+    min-height:0;
+    padding:12px 4px 18px;
+    overflow:hidden;
+    border-radius:18px;
+  }
+  .yes-screen .eyebrow{font-size:.68rem;letter-spacing:.14em}
+  .yes-screen h2{
+    max-width:100%;
+    margin:12px auto 8px;
+    padding:0 4px;
+    font-size:clamp(1.55rem,7vw,2rem);
+    line-height:1.18;
+    overflow-wrap:break-word;
+  }
+  .yes-screen .heart-photo{
+    width:170px;
+    height:155px;
+    margin:12px auto 14px;
+  }
+  .yes-screen .heart-photo:before{
+    font-size:178px;
+    line-height:155px;
+  }
+  .yes-screen .heart-photo img{
+    left:32px;
+    top:19px;
+    width:106px;
+    height:116px;
+  }
+  .yes-screen p{
+    max-width:32ch;
+    margin:8px auto 0;
+    padding:0 8px;
+    font-size:1rem;
+    line-height:1.55;
+  }
+}
+.yes-screen{position:relative;isolation:isolate;overflow:hidden}
+.yes-screen>*:not(.confetti){position:relative;z-index:1}
+.confetti{
+  position:absolute;
+  top:-15px;
+  z-index:0;
+  pointer-events:none;
+  animation:rain 3.5s linear forwards;
+}
+@keyframes rain{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+
 </style></head>
 <body>
 <div id="gate" class="gate"><div class="gate-card"><div class="eyebrow">uma perguntinha importante</div><h1>Você é a esposa Duda? ♡</h1><p>Esse cantinho foi feito com muito carinho e tem uma surpresa esperando por você.</p><div class="gate-actions"><button class="btn" id="gateYes">Sim, sou eu! 💗</button><button class="btn light" id="gateNo">Não</button></div></div></div>
@@ -181,7 +262,7 @@ function drawQ(){locked=false;let q=questions[qi];$('#quizResult').classList.add
 function finishQuiz(){const pct=quizCorrect*20;$('#question').textContent='Você chegou ao fim! Nossa história é a minha favorita. ♡';$('#answers').innerHTML='';$('#feedback').textContent='';$('#progress').style.width='100%';$('#quizCount').textContent='Quiz concluído!';$('#quizResult').innerHTML=`<div class="percent">${pct}%</div><div class="result-label">Você acertou ${quizCorrect} de 5 perguntas!</div><p>${pct===100?'Você lembra de cada detalhe da nossa história! 💗':pct>=60?'Você guarda muitos momentos especiais com a gente! ♡':pct>=20?'Cada lembrança é especial — vamos criar muitas outras! 💕':'Temos muitas histórias lindas para viver e recordar juntos! 💗'}</p>`;$('#quizResult').classList.remove('hidden');$('#nextQ').classList.add('hidden');$('#restartQ').classList.remove('hidden')}
 function resetQuiz(){qi=0;quizCorrect=0;drawQ()}
 $('#nextQ').onclick=()=>{qi++;if(qi>=questions.length)finishQuiz();else drawQ()};$('#restartQ').onclick=resetQuiz;drawQ();
-const no=$('#proposalNo'),area=$$('.proposal-area')[0],yes=$('#proposalYes');function resetNoButton(){no.style.left='';no.style.top='';no.style.right='';no.style.bottom='';}function resetProposal(){ $('#yesScreen').classList.add('hidden');$('#proposal').classList.remove('hidden');resetNoButton(); }function flee(){const r=area.getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight,yr=yes.getBoundingClientRect();let x=0,y=0,tries=0;do{x=8+Math.random()*Math.max(0,r.width-w-16);y=12+Math.random()*Math.max(0,r.height-h-24);tries++;}while(tries<80 && !(x+w<yr.left-r.left-12 || x>yr.right-r.left+12 || y+h<yr.top-r.top-12 || y>yr.bottom-r.top+12));no.style.left=x+'px';no.style.top=y+'px';}no.addEventListener('mouseenter',flee);no.addEventListener('touchstart',e=>{e.preventDefault();flee()});$('#proposalYes').onclick=()=>{$('#proposal').classList.add('hidden');$('#yesScreen').classList.remove('hidden');let src=proposalPhoto||chosenPhoto();if(src)$('#proposalHeart').innerHTML=`<img src="${src}" alt="Nós dois">`;confetti()};function confetti(){for(let i=0;i<110;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#e98cac','#f4c85b','#9bc8b0','#b7a2dc','#f28d83'][i%5];c.style.animationDelay=Math.random()*2+'s';c.style.transform=`rotate(${Math.random()*360}deg)`;document.body.append(c);setTimeout(()=>c.remove(),6000)}}
+const no=$('#proposalNo'),area=$$('.proposal-area')[0],yes=$('#proposalYes');function resetNoButton(){no.style.left='';no.style.top='';no.style.right='';no.style.bottom='';}function resetProposal(){ $('#yesScreen').classList.add('hidden');$('#proposal').classList.remove('hidden');resetNoButton(); }function flee(){const r=area.getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight,yr=yes.getBoundingClientRect();let x=0,y=0,tries=0;do{x=8+Math.random()*Math.max(0,r.width-w-16);y=12+Math.random()*Math.max(0,r.height-h-24);tries++;}while(tries<80 && !(x+w<yr.left-r.left-12 || x>yr.right-r.left+12 || y+h<yr.top-r.top-12 || y>yr.bottom-r.top+12));no.style.left=x+'px';no.style.top=y+'px';}no.addEventListener('mouseenter',flee);no.addEventListener('touchstart',e=>{e.preventDefault();flee()});$('#proposalYes').onclick=()=>{$('#proposal').classList.add('hidden');$('#yesScreen').classList.remove('hidden');let src=proposalPhoto||chosenPhoto();if(src)$('#proposalHeart').innerHTML=`<img src="${src}" alt="Nós dois">`;confetti()};function confetti(){const layer=$('#yesScreen');for(let i=0;i<48;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#e98cac','#f4c85b','#9bc8b0','#b7a2dc','#f28d83'][i%5];c.style.animationDelay=(Math.random()*1.2)+'s';c.style.transform=`rotate(${Math.random()*360}deg)`;layer.append(c);setTimeout(()=>c.remove(),5200)}}
 const scales=[
  {kind:'emoji',symbol:'🦖',label:'Um dinossauro',size:72,height:88},
  {kind:'emoji',symbol:'🏢',label:'Um prédio',size:90,height:108},
