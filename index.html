@@ -193,7 +193,7 @@ button{ min-height:44px; }
 .radio-hint,@media(max-width:520px){.radio-now{gap:10px;padding:12px}.radio-cover{width:58px;height:58px;flex-basis:58px}.radio-now-copy strong{font-size:.92rem}}
 
 /* Menu lateral retrátil */
-.menu-toggle{position:fixed;z-index:1002;top:14px;left:14px;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#7b3d59,#bd6687);color:#fff;font-size:1.45rem;box-shadow:0 6px 22px #793b5838;display:grid;place-items:center}
+.menu-toggle{position:fixed!important;z-index:99999!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:14px!important;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#7b3d59,#bd6687);color:#fff;font-size:1.45rem;box-shadow:0 6px 22px #793b5838;display:grid;place-items:center;transform:none!important;}
 .side-menu{position:fixed;z-index:1004;inset:0 auto 0 0;width:min( min(340px,86vw),340px);padding:22px 16px;background:#fffafc;box-shadow:18px 0 55px #54283b30;transform:translateX(-110%);transition:transform .28s ease;overflow-y:auto;border-radius:0 24px 24px 0}
 .side-menu.open{transform:translateX(0)}
 .menu-backdrop{position:fixed;z-index:1003;inset:0;background:#27131db0;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
