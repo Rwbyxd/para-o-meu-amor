@@ -188,23 +188,9 @@ button{ min-height:44px; }
 .radio-kicker{font-size:.66rem;letter-spacing:.15em;opacity:.8;font-weight:700}
 .radio-now-copy strong{font-size:1.05rem;overflow-wrap:anywhere}
 .radio-now-copy small{opacity:.85}
-.radio-play{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#fff;color:#85425e;font-size:1.15rem}
 .radio-player{margin:16px 0;border-radius:18px;overflow:hidden;background:#170f13;box-shadow:0 10px 28px #8d486326}
 .radio-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.radio-hint,.radio-footer{text-align:center;color:#9b6a7f;font-size:.88rem;line-height:1.55}
-.radio-tools{display:flex;align-items:center;gap:12px;margin:24px 0 12px;color:#a06e83;font-size:.85rem}
-.radio-tools input{width:100%;min-width:0;padding:13px 16px;border-radius:999px;border:1px solid #efd1dc;background:#fff;color:#70485b;font:inherit;outline:none}
-.radio-tools input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #e98cac25}
-.radio-tracks{display:grid;gap:8px}
-.radio-track{display:flex;align-items:center;gap:13px;padding:12px 14px;border:1px solid #f3dce5;border-radius:16px;background:#fff9;cursor:pointer;text-align:left;color:var(--ink);transition:.18s;width:100%}
-.radio-track:hover,.radio-track:focus-visible{background:#fff0f5;transform:translateY(-1px);outline:none;border-color:#e9b5c8}
-.radio-track-num{width:34px;height:34px;border-radius:11px;background:#fbeaf0;color:#a34e70;display:grid;place-items:center;font-weight:700;flex:0 0 34px}
-.radio-track-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.radio-track-copy strong{font-size:.96rem;white-space:normal}
-.radio-track-copy small{font-size:.82rem;color:#a07889}
-.radio-track-go{color:#b45b7d;font-size:1.1rem}
-.radio-footer{padding:20px 0 4px}
-@media(max-width:520px){.radio-now{gap:10px;padding:12px}.radio-cover{width:58px;height:58px;flex-basis:58px}.radio-now-copy strong{font-size:.92rem}.radio-track{padding:11px 10px}.radio-tools{align-items:stretch}}
+.radio-hint,@media(max-width:520px){.radio-now{gap:10px;padding:12px}.radio-cover{width:58px;height:58px;flex-basis:58px}.radio-now-copy strong{font-size:.92rem}}
 </style></head>
 <body>
 <div id="gate" class="gate"><div class="gate-card"><div class="eyebrow">uma perguntinha importante</div><h1>Você é a esposa Duda? ♡</h1><p>Esse cantinho foi feito com muito carinho e tem uma surpresa esperando por você.</p><div class="gate-actions"><button class="btn" id="gateYes">Sim, sou eu! 💗</button><button class="btn light" id="gateNo">Não</button></div></div></div>
@@ -241,11 +227,9 @@ button{ min-height:44px; }
 
 <section id="radio" class="page hidden">
  <div class="radio-head"><div class="radio-disc">♫</div><div class="eyebrow">uma estação feita pra você</div><h2 class="section-title">Rádio Duda ♡</h2><p class="sub">Transmitindo carinho, saudade e todas as músicas que me lembram você.</p></div>
- <div class="radio-now"><div class="radio-cover">♡</div><div class="radio-now-copy"><span class="radio-kicker">ESCOLHA UMA MÚSICA</span><strong id="radioSelected">A trilha sonora da minha pessoa favorita</strong><small id="radioArtist">João dedicou essa rádio à Duda ♡</small></div><button class="radio-play" id="radioPlay" type="button" aria-label="Abrir música no YouTube">▶</button></div>
+ <div class="radio-now"><div class="radio-cover">♡</div><div class="radio-now-copy"><span class="radio-kicker">RÁDIO DEDICADA À DUDA</span><strong>A trilha sonora da minha pessoa favorita</strong><small>João dedicou essa rádio à Duda ♡</small></div></div>
  <p class="radio-hint">Dê o play e curta sua playlist sem sair do site. ♡</p>
  <div class="radio-player"><iframe id="radioFrame" title="Player da Rádio Duda" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLRkAtOsvq8IY&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
- <div class="radio-tools"><input id="radioSearch" type="search" placeholder="Buscar música ou artista..." aria-label="Buscar música"><span id="radioCount"></span></div>
- <div id="radioTracks" class="radio-tracks"></div>
  <p class="radio-footer">Feita com amor, escolhida pensando em você. ♡</p>
 </section></main><footer style="text-align:center;padding:25px;color:#a8788d;font-size:.85rem">Feito com carinho, para a minha pessoa favorita. ♡</footer></div>
 <script>
@@ -372,30 +356,5 @@ no.addEventListener('pointerdown',e=>{e.preventDefault();flee();},{passive:false
 no.addEventListener('click',e=>{e.preventDefault();flee();});
 
 
-/* Rádio Duda: seleção e busca da trilha sonora */
-const radioSongs=[["atrás/além","O Terno"],["Call It Fate, Call It Karma","The Strokes"],["Boyhood","Birth Day"],["Quando Bate Aquela Saudade","Rubel"],["De Janeiro a Janeiro","Roberta Campos, Nando Reis"],["Busted and Blue","Gorillaz"],["No One Noticed","The Marías"],["mistake","lots of hands"],["Do Not Enter","Glare"],["hostage","Billie Eilish"],["PIXELATED KISSES","Joji"],["a última dança","pluglip"],["Feel Special","TWICE"],["Bound 2","Kanye West"],["Sweater Weather","The Neighbourhood"],["we fell in love in october","girl in red"],["Devil Town","Cavetown"],["Fall in Love with You.","Montell Fish"],["Shut up My Moms Calling","Hotel Ugly"],["Something","The Beatles"],["Nuestra Canción","Monsieur Periné, Vicente García"],["I Love You So","The Walters"],["Super Shy","NewJeans"],["Lana","kamaitachi"],["Flamingos","Baco Exu do Blues, Tuyo"],["DIAS IGUAIS","Big Rush, VirgíniaGod"],["Xuxuzinho","Rita Lee"],["Eduardo e Mônica","Legião Urbana"],["You Are In Love (Taylor's Version)","Taylor Swift"],["Serenata Existencialista","O Grilo"],["Dandelions","Ruth B."],["First Love / Late Spring","Mitski"],["Halley's Comet","Billie Eilish"],["Fire Drill","Melanie Martinez"],["All I Need","Radiohead"],["Sextape","Deftones"],["Apocalypse","Cigarettes After Sex"],["Die For You","Joji"],["Papoulas","Yago Oproprio, Patricio Sid"],["NEW MAGIC WAND","Tyler, The Creator"],["Meteor Shower","Cavetown"],["The Only Exception","Paramore"],["Ivy","Frank Ocean"],["Pink Matter","Frank Ocean, André 3000"],["Oitavo Andar","Clarice Falcão"],["De Todos Os Loucos Do Mundo","Clarice Falcão"],["Exagerado","Cazuza"],["Idiota","Jão"],["On Melancholy Hill","Gorillaz"],["See You Again","Tyler, The Creator, Kali Uchis"],["SLOW DANCING IN THE DARK","Joji"],["PERFECT","Tyler, The Creator"],["SWEET / I THOUGHT YOU WANTED TO DANCE","Tyler, The Creator"],["The Less I Know the Better","Tame Impala"],["Eventually","Tame Impala"],["Yes I'm Changing","Tame Impala"],["Borderline","Tame Impala"],["BIRDS OF A FEATHER","Billie Eilish"],["ocean eyes","Billie Eilish"],["i love you","Billie Eilish"],["WILDFLOWER","Billie Eilish"],["CHIHIRO","Billie Eilish"],["LIGHT SHOWER","Melanie Martinez"],["PLAY DATE","Melanie Martinez"],["DEATH","Melanie Martinez"],["FAERIE SOIRÉE","Melanie Martinez"],["TRAINING WHEELS","Melanie Martinez"],["N.A.D.A.B.O.M.","Costa Gold"],["30 Linhas","Costa Gold"],["AUGE","Costa Gold"],["Dark Red","Steve Lacy"],["My Kind of Woman","Mac DeMarco"],["Chamber of Reflection","Mac DeMarco"],["Space Song","Beach House"],["Glue Song","beabadoobee"],["Amante Amado","Jorge Ben Jor"],["Pra Você Guardei O Amor","Nando Reis, Ana Cañas"],["Eu Amo Você","Tim Maia"],["Grão de Areia","Rubel, Xande de Pilares"],["Every Breath You Take","The Police"],["Treehouse","Alex G, Emily Yacina"],["I Follow Rivers","Lykke Li"],["Always Forever","Cults"],["Innerbloom - Radio Edit","RÜFÜS DU SOL"],["Wish You Were Here","Pink Floyd"],["João E Maria","Nara Leão, Chico Buarque"]];
-function renderRadioSongs(){
- const list=$('#radioTracks'),query=($('#radioSearch').value||'').trim().toLocaleLowerCase('pt-BR');
- const filtered=radioSongs.filter(([title,artist])=>(title+' '+artist).toLocaleLowerCase('pt-BR').includes(query));
- list.innerHTML='';
- filtered.forEach(([title,artist],i)=>{
-  const b=document.createElement('button');b.type='button';b.className='radio-track';
-  const n=document.createElement('span');n.className='radio-track-num';n.textContent=String(i+1).padStart(2,'0');
-  const copy=document.createElement('span');copy.className='radio-track-copy';
-  const t=document.createElement('strong');t.textContent=title;
-  const a=document.createElement('small');a.textContent=artist;
-  copy.append(t,a);const go=document.createElement('span');go.className='radio-track-go';go.textContent='▶';
-  b.append(n,copy,go);b.addEventListener('click',()=>playRadioSong(title,artist,i));list.append(b);
- });
- $('#radioCount').textContent=filtered.length+' faixas';
- if(!filtered.length){const p=document.createElement('p');p.className='since';p.textContent='Não encontrei essa música. Tente outro nome. ♡';list.append(p)}
-}
-function playRadioSong(title,artist,index=0){
- $('#radioSelected').textContent=title;$('#radioArtist').textContent=artist+' · escolhida com amor ♡';
- const frame=$('#radioFrame');
- frame.src='https://www.youtube-nocookie.com/embed/videoseries?list=PLRkAtOsvq8IY&index='+(index+1)+'&autoplay=1&playsinline=1&rel=0';
-}
-$('#radioSearch').addEventListener('input',renderRadioSongs);
-$('#radioPlay').addEventListener('click',()=>{const first=radioSongs[0];playRadioSong(first[0],first[1],0)});
-renderRadioSongs();
+/* A playlist é controlada diretamente pelo player incorporado do YouTube. */
 </script></body></html>
