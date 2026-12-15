@@ -189,6 +189,8 @@ button{ min-height:44px; }
 .radio-now-copy strong{font-size:1.05rem;overflow-wrap:anywhere}
 .radio-now-copy small{opacity:.85}
 .radio-play{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#fff;color:#85425e;font-size:1.15rem}
+.radio-player{margin:16px 0;border-radius:18px;overflow:hidden;background:#170f13;box-shadow:0 10px 28px #8d486326}
+.radio-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .radio-hint,.radio-footer{text-align:center;color:#9b6a7f;font-size:.88rem;line-height:1.55}
 .radio-tools{display:flex;align-items:center;gap:12px;margin:24px 0 12px;color:#a06e83;font-size:.85rem}
 .radio-tools input{width:100%;min-width:0;padding:13px 16px;border-radius:999px;border:1px solid #efd1dc;background:#fff;color:#70485b;font:inherit;outline:none}
@@ -240,7 +242,8 @@ button{ min-height:44px; }
 <section id="radio" class="page hidden">
  <div class="radio-head"><div class="radio-disc">♫</div><div class="eyebrow">uma estação feita pra você</div><h2 class="section-title">Rádio Duda ♡</h2><p class="sub">Transmitindo carinho, saudade e todas as músicas que me lembram você.</p></div>
  <div class="radio-now"><div class="radio-cover">♡</div><div class="radio-now-copy"><span class="radio-kicker">ESCOLHA UMA MÚSICA</span><strong id="radioSelected">A trilha sonora da minha pessoa favorita</strong><small id="radioArtist">João dedicou essa rádio à Duda ♡</small></div><button class="radio-play" id="radioPlay" type="button" aria-label="Abrir música no YouTube">▶</button></div>
- <p class="radio-hint">Toque em qualquer faixa para abrir a música no YouTube. A reprodução acontece por lá, sem precisar de Premium.</p>
+ <p class="radio-hint">Dê o play e curta sua playlist sem sair do site. ♡</p>
+ <div class="radio-player"><iframe id="radioFrame" title="Player da Rádio Duda" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLRkAtOsvq8IY&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
  <div class="radio-tools"><input id="radioSearch" type="search" placeholder="Buscar música ou artista..." aria-label="Buscar música"><span id="radioCount"></span></div>
  <div id="radioTracks" class="radio-tracks"></div>
  <p class="radio-footer">Feita com amor, escolhida pensando em você. ♡</p>
@@ -382,17 +385,17 @@ function renderRadioSongs(){
   const t=document.createElement('strong');t.textContent=title;
   const a=document.createElement('small');a.textContent=artist;
   copy.append(t,a);const go=document.createElement('span');go.className='radio-track-go';go.textContent='▶';
-  b.append(n,copy,go);b.addEventListener('click',()=>playRadioSong(title,artist));list.append(b);
+  b.append(n,copy,go);b.addEventListener('click',()=>playRadioSong(title,artist,i));list.append(b);
  });
  $('#radioCount').textContent=filtered.length+' faixas';
  if(!filtered.length){const p=document.createElement('p');p.className='since';p.textContent='Não encontrei essa música. Tente outro nome. ♡';list.append(p)}
 }
-function playRadioSong(title,artist){
+function playRadioSong(title,artist,index=0){
  $('#radioSelected').textContent=title;$('#radioArtist').textContent=artist+' · escolhida com amor ♡';
- const q=encodeURIComponent(title+' '+artist+' official audio');
- window.open('https://www.youtube.com/results?search_query='+q,'_blank','noopener,noreferrer');
+ const frame=$('#radioFrame');
+ frame.src='https://www.youtube-nocookie.com/embed/videoseries?list=PLRkAtOsvq8IY&index='+(index+1)+'&autoplay=1&playsinline=1&rel=0';
 }
 $('#radioSearch').addEventListener('input',renderRadioSongs);
-$('#radioPlay').addEventListener('click',()=>{const first=radioSongs[0];playRadioSong(first[0],first[1])});
+$('#radioPlay').addEventListener('click',()=>{const first=radioSongs[0];playRadioSong(first[0],first[1],0)});
 renderRadioSongs();
 </script></body></html>
