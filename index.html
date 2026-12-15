@@ -243,6 +243,43 @@ button{ min-height:44px; }
   #recordacoes .memory small{margin-top:0;font-size:.88rem;line-height:1.25}
 }
 
+
+/* Pedido: a foto e a base rosa usam exatamente o mesmo recorte de coração */
+#yesScreen .heart-photo{
+  width:min(210px,72vw);
+  height:auto;
+  aspect-ratio:1.1 / 1;
+  margin:22px auto 26px;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  animation:pulse 1s infinite;
+}
+#yesScreen .heart-photo::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:#e98cac;
+  clip-path:polygon(50% 96%,7% 62%,2% 54%,0 43%,1% 32%,7% 21%,17% 13%,29% 10%,40% 13%,50% 25%,60% 13%,71% 10%,83% 13%,93% 21%,99% 32%,100% 43%,98% 54%,93% 62%);
+}
+#yesScreen .heart-photo img{
+  position:absolute;
+  z-index:1;
+  inset:6px;
+  left:6px;
+  top:6px;
+  width:calc(100% - 12px);
+  height:calc(100% - 12px);
+  object-fit:cover;
+  object-position:center;
+  border:0;
+  clip-path:polygon(50% 96%,7% 62%,2% 54%,0 43%,1% 32%,7% 21%,17% 13%,29% 10%,40% 13%,50% 25%,60% 13%,71% 10%,83% 13%,93% 21%,99% 32%,100% 43%,98% 54%,93% 62%);
+}
+@media(max-width:600px){
+  #yesScreen .heart-photo{width:min(190px,68vw);margin:18px auto 24px}
+}
+
 </style></head>
 <body>
 <div id="gate" class="gate"><div class="gate-card"><div class="eyebrow">uma perguntinha importante</div><h1>Você é a esposa Duda? ♡</h1><p>Esse cantinho foi feito com muito carinho e tem uma surpresa esperando por você.</p><div class="gate-actions"><button class="btn" id="gateYes">Sim, sou eu! 💗</button><button class="btn light" id="gateNo">Não</button></div></div></div>
